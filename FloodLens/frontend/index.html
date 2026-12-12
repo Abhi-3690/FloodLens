@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="FloodLens helps communities report waterlogged roads.">
+<title>FloodLens | Road hazard awareness</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/"><span class="brand-mark">F</span> FloodLens</a><span class="tagline">Community road-hazard awareness</span></header>
+<main class="layout">
+<section class="intro"><div><p class="eyebrow">MONSOON SAFETY · COMMUNITY REPORTING</p><h1>Know the road<br><span>before you go.</span></h1><p class="subtext">Report waterlogged roads, view nearby hazards and help other commuters make informed decisions.</p></div><div class="notice">Prototype only — reports are community-submitted and may be incomplete or outdated. Do not use as an emergency navigation service.</div></section>
+<section class="workspace">
+<aside class="panel report-panel"><div class="panel-heading"><div><p class="eyebrow">CONTRIBUTE</p><h2>Report a road hazard</h2></div><span class="live-dot"></span></div>
+<form id="report-form">
+<label>GPS location</label><div class="gps-row"><input id="latitude" name="latitude" type="number" step="any" placeholder="Latitude" required><input id="longitude" name="longitude" type="number" step="any" placeholder="Longitude" required></div>
+<button class="button secondary" id="locate-button" type="button">◎ Use my current location</button>
+<label for="severity">Waterlogging severity</label><select id="severity" name="severity" required><option value="low">Low — shallow water</option><option value="moderate">Moderate — road partially affected</option><option value="high">High — difficult to pass</option><option value="critical">Critical — avoid the road</option></select>
+<label for="description">Road details</label><textarea id="description" name="description" maxlength="500" placeholder="Street name or a short description (optional)"></textarea>
+<label for="image">Photo evidence (optional, max 5 MB)</label><input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+<button class="button primary" id="submit-button" type="submit">Submit hazard report <span>→</span></button><p id="form-message" class="form-message" role="status"></p>
+</form></aside>
+<section class="panel map-panel"><div class="map-heading"><div><p class="eyebrow">LIVE COMMUNITY VIEW</p><h2>Waterlogging map</h2></div><button class="button secondary compact" id="refresh-button">↻ Refresh</button></div>
+<div class="legend"><span><i class="low"></i> Low</span><span><i class="moderate"></i> Moderate</span><span><i class="high"></i> High</span><span><i class="critical"></i> Critical</span></div>
+<div id="map" aria-label="Map showing community waterlogging reports"></div><div class="map-footer"><span id="report-count">Loading reports…</span><span>Map data © OpenStreetMap</span></div></section></section>
+<section class="panel reports-panel"><div class="map-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Latest reports</h2></div></div><div id="reports-list" class="reports-list"><p class="empty">Loading…</p></div></section>
+</main><footer>FloodLens · Early-stage prototype · Verify road conditions before travelling.</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/static/app.js"></script>
+</body></html>
