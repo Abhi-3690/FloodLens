@@ -24,3 +24,78 @@ document.getElementById("report-form").addEventListener("submit",async e=>{
  catch(err){msg.textContent=err.message;}finally{btn.disabled=false;btn.innerHTML='Submit hazard report <span>→</span>';}
 });
 document.getElementById("refresh-button").addEventListener("click",loadReports);loadReports();
+
+// AI waterlogging image classification
+document.getElementById("ai-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const form = e.currentTarget;
+    const fileInput = document.getElementById("ai-image");
+    const button = document.getElementById("ai-button");
+    const resultBox = document.getElementById("ai-result");
+    const file = fileInput.files[0];
+
+    if (!file) {
+        resultBox.textContent = "Please choose an image first.";
+        return;
+    }
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+    if (!allowedTypes.includes(file.type)) {
+        resultBox.textContent = "Please upload a JPG, PNG or WEBP image.";
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        resultBox.textContent = "Image must be 5 MB or smaller.";
+        return;
+    }
+
+    const body = new FormData();
+    body.append("image", file);
+
+    button.disabled = true;
+    button.textContent = "Analyzing...";
+    resultBox.textContent = "AI model is analyzing the image. Please wait...";
+
+    try {
+        const response = await fetch("/api/ai/predict", {
+            method: "POST",
+            body
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Image analysis failed.");
+        }
+
+        const prediction = String(data.prediction || "unknown").toUpperCase();
+        const scores = data.scores || {};
+
+        const scoreLines = Object.entries(scores)
+            .map(([label, score]) => {
+                const numericScore = Number(score);
+                return `${label}: ${
+                    Number.isFinite(numericScore)
+                        ? (numericScore * 100).toFixed(2) + "%"
+                        : "unavailable"
+                }`;
+            })
+            .join("\n");
+
+        resultBox.textContent =
+            `Prediction: ${prediction}\n` +
+            `${scoreLines}\n\n` +
+            `${data.warning || "Experimental classification only."}`;
+
+        resultBox.classList.add("has-result");
+    } catch (error) {
+        resultBox.textContent = error.message;
+        resultBox.classList.remove("has-result");
+    } finally {
+        button.disabled = false;
+        button.innerHTML = 'Analyze image <span>→</span>';
+    }
+});

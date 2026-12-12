@@ -1,1 +1,27 @@
-__pycache__/\n*.py[cod]\n.venv/\nvenv/\n.env\n.pytest_cache/\nuploads/*\n!uploads/.gitkeep\nfloodlens.db\n.DS_Store\n.idea/\n.vscode/\n
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Environment and secrets
+.env
+.env.*
+
+# Local database
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded files
+uploads/*
+!uploads/.gitkeep
+
+# AI training dataset (keep trained model)
+ai/dataset/
+
+# Generated files
+.DS_Store
+.idea/
+.vscode/

@@ -9,3 +9,43 @@ form{display:flex;flex-direction:column;gap:10px;margin-top:22px}label{font-size
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#102239;color:#eef5ff}.leaflet-popup-content{font-size:12px}.leaflet-container a{color:#73c9ff}
 @media(max-width:850px){.workspace{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column}.notice{max-width:none}.reports-list{grid-template-columns:1fr 1fr}#map{height:380px}}
 @media(max-width:520px){.layout{padding:28px 14px}.topbar{padding:0 16px}.tagline{display:none}.panel{padding:16px}.reports-list{grid-template-columns:1fr}.intro h1{letter-spacing:-1.8px}.map-footer{font-size:9px}}
+
+/* AI waterlogging detection panel */
+.ai-panel {
+    margin-top: 18px;
+}
+
+.ai-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 14px 0;
+}
+
+.ai-panel form {
+    max-width: 650px;
+}
+
+.ai-result {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    border: 1px solid var(--line);
+    background: #091626;
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 14px;
+    min-height: 48px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.ai-result.has-result {
+    color: var(--cyan);
+    border-color: #315b69;
+}
+
+.button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}

@@ -4,6 +4,8 @@ from typing import Optional
 from uuid import uuid4
 import sqlite3
 
+from ai.src.inference import predict_image
+
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -92,3 +94,39 @@ def update_report_status(report_id: int, status: str = Form(...)):
             raise HTTPException(status_code=404, detail="Report not found.")
         row = conn.execute("SELECT * FROM reports WHERE id = ?", (report_id,)).fetchone()
     return row_to_report(row)
+
+
+@app.post("/api/ai/predict")
+async def predict_waterlogging(image: UploadFile = File(...)):
+    allowed_types = {
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    }
+
+    if image.content_type not in allowed_types:
+        raise HTTPException(
+            status_code=415,
+            detail="Upload a JPG, PNG, or WEBP image."
+        )
+
+    content = await image.read(5 * 1024 * 1024 + 1)
+
+    if len(content) > 5 * 1024 * 1024:
+        raise HTTPException(
+            status_code=413,
+            detail="Image must be 5 MB or smaller."
+        )
+
+    if not content:
+        raise HTTPException(
+            status_code=400,
+            detail="Uploaded image is empty."
+        )
+
+    try:
+        result = predict_image(content)
+    except ValueError as exc:
+        raise HTTPException(status_code=415, detail=str(exc))
+
+    return result

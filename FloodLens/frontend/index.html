@@ -24,6 +24,37 @@
 <section class="panel map-panel"><div class="map-heading"><div><p class="eyebrow">LIVE COMMUNITY VIEW</p><h2>Waterlogging map</h2></div><button class="button secondary compact" id="refresh-button">↻ Refresh</button></div>
 <div class="legend"><span><i class="low"></i> Low</span><span><i class="moderate"></i> Moderate</span><span><i class="high"></i> High</span><span><i class="critical"></i> Critical</span></div>
 <div id="map" aria-label="Map showing community waterlogging reports"></div><div class="map-footer"><span id="report-count">Loading reports…</span><span>Map data © OpenStreetMap</span></div></section></section>
+<section class="panel ai-panel">
+  <div class="panel-heading">
+    <div>
+      <p class="eyebrow">EXPERIMENTAL AI</p>
+      <h2>AI waterlogging detection</h2>
+    </div>
+    <span class="live-dot"></span>
+  </div>
+
+  <p class="ai-description">
+    Upload a road image to classify it as dry or flooded.
+    This experimental result does not determine whether a road is safe to use.
+  </p>
+
+  <form id="ai-form">
+    <label for="ai-image">Choose a road image (JPG, PNG or WEBP; max 5 MB)</label>
+    <input
+      id="ai-image"
+      name="image"
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      required
+    >
+    <button class="button primary" id="ai-button" type="submit">
+      Analyze image <span>→</span>
+    </button>
+    <div id="ai-result" class="ai-result" role="status" aria-live="polite">
+      Your prediction will appear here.
+    </div>
+  </form>
+</section>
 <section class="panel reports-panel"><div class="map-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Latest reports</h2></div></div><div id="reports-list" class="reports-list"><p class="empty">Loading…</p></div></section>
 </main><footer>FloodLens · Early-stage prototype · Verify road conditions before travelling.</footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/static/app.js"></script>
